@@ -65,7 +65,7 @@
                         <a class="nav-link" href="{% url 'home' %}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'about' %}">About Us</a>
+                        <a class="nav-link" href="">About Us</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Contact</a>
@@ -130,7 +130,9 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ book.title }}</h5>
                             <p class="card-text">{{ book.description|truncatewords:20 }}</p>
+                            <a href="{% url 'detail' book.pk%}">Read more..</a>
                         </div>
+
                         <div class="card-footer">
                             <small class="text-muted">By {{ book.author }} | {{ book.date_of_release }}</small>
                         </div>

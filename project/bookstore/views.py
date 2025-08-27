@@ -29,5 +29,14 @@ def books_by_genre(request: HttpRequest, genre_id: int):
 
     return render(request, 'bookstore/index.html', context)
 
-def about(request: HttpRequest):
-    return render(request, 'bookstore/about.html')
+
+
+def show_in_detail(request: HttpRequest, pk: int):
+    genres = Genre.objects.all()
+    book = Books.objects.get(pk=pk)
+    context = {
+        'book': book,
+        'genres': genres
+    }
+    return render(request, 'bookstore/detail.html', context)
+
